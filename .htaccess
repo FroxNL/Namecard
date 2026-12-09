@@ -1,0 +1,40 @@
+# Document root is this folder.
+# Web files live here. app/, storage/, and config are not public pages.
+Options -Indexes -MultiViews
+ServerSignature Off
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "same-origin"
+</IfModule>
+
+<FilesMatch "^(?:config(?:\.sample)?\.php|schema\.sql|README\.md|DEPLOY\.md|boot\.php|LICENSE)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(?:bak|old|orig|save|swp|sql|ini|log|md|dist|lock)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteRule ^(?:app|storage|tests|docs|scripts|deploy)(?:/|$) - [F,L]
+  RewriteRule ^(?:config(?:\.sample)?\.php|schema\.sql|README\.md|DEPLOY\.md|boot\.php|LICENSE)$ - [F,L]
+  RewriteRule (?:^|/)\.git(?:/|$) - [F,L]
+  RewriteRule (?:^|/)\.(?!well-known(?:/|$)) - [F,L]
+</IfModule>

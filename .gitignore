@@ -1,0 +1,24 @@
+# Local configuration with database credentials
+/config.php
+
+# Runtime data: uploaded card photos, sessions, logs
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/unlock-users
+
+# Build output and archives
+*.zip
+*.tar.gz
+*.bak
+*.old
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
